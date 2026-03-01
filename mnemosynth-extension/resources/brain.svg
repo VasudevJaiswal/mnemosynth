@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Brain outline -->
+  <path d="M12 2C8.5 2 5.5 4 4.5 7C3 7.5 2 9 2 10.5C2 12 3 13.5 4 14C4 16 5 18 7 19.5C8.5 20.5 10 21 12 21C14 21 15.5 20.5 17 19.5C19 18 20 16 20 14C21 13.5 22 12 22 10.5C22 9 21 7.5 19.5 7C18.5 4 15.5 2 12 2Z"/>
+  <!-- Brain center line -->
+  <path d="M12 2V21"/>
+  <!-- Left brain folds -->
+  <path d="M12 5C10 5 8 6 7 8"/>
+  <path d="M12 10C10 10 7 10.5 5.5 12"/>
+  <path d="M12 15C10.5 15 8 15.5 7 17"/>
+  <!-- Right brain folds -->
+  <path d="M12 5C14 5 16 6 17 8"/>
+  <path d="M12 10C14 10 17 10.5 18.5 12"/>
+  <path d="M12 15C13.5 15 16 15.5 17 17"/>
+  <!-- Neural glow dots -->
+  <circle cx="7" cy="8" r="0.8" fill="currentColor" opacity="0.6"/>
+  <circle cx="17" cy="8" r="0.8" fill="currentColor" opacity="0.6"/>
+  <circle cx="5.5" cy="12" r="0.8" fill="currentColor" opacity="0.6"/>
+  <circle cx="18.5" cy="12" r="0.8" fill="currentColor" opacity="0.6"/>
+  <circle cx="7" cy="17" r="0.8" fill="currentColor" opacity="0.4"/>
+  <circle cx="17" cy="17" r="0.8" fill="currentColor" opacity="0.4"/>
+</svg>

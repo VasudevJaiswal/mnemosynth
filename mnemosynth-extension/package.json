@@ -1,0 +1,435 @@
+{
+    "name": "mnemosynth",
+    "displayName": "MNEMOSYNTH — AI Memory",
+    "description": "Persistent, verified, hallucination-resistant memory for AI coding assistants. 3D knowledge graph, dream consolidation, contradiction detection.",
+    "version": "1.0.1",
+    "publisher": "vasudev-jaiswal",
+    "author": {
+        "name": "Vasudev Jaiswal",
+        "email": "vasudevjaiswal@protonmail.com"
+    },
+    "license": "Apache-2.0",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/vasudevjaiswal/mnemosynth"
+    },
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "categories": [
+        "AI",
+        "Data Science",
+        "Visualization",
+        "Other"
+    ],
+    "keywords": [
+        "ai",
+        "memory",
+        "mcp",
+        "knowledge-graph",
+        "llm",
+        "claude",
+        "cursor",
+        "windsurf",
+        "second-brain"
+    ],
+    "icon": "resources/icon.png",
+    "galleryBanner": {
+        "color": "#0a0e1a",
+        "theme": "dark"
+    },
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "mnemosynth",
+                    "title": "MNEMOSYNTH",
+                    "icon": "resources/brain.svg"
+                }
+            ]
+        },
+        "views": {
+            "mnemosynth": [
+                {
+                    "id": "mnemosynth.memories",
+                    "name": "Memories",
+                    "icon": "resources/brain.svg"
+                },
+                {
+                    "id": "mnemosynth.quickActions",
+                    "name": "Quick Actions",
+                    "type": "webview",
+                    "visibility": "visible"
+                },
+                {
+                    "id": "mnemosynth.stats",
+                    "name": "Statistics",
+                    "type": "webview",
+                    "visibility": "collapsed"
+                }
+            ]
+        },
+        "viewsWelcome": [
+            {
+                "view": "mnemosynth.memories",
+                "contents": "No memories found.\n\nGet started by installing the MNEMOSYNTH Python package and connecting to the MCP server.\n\n[Setup & Install](command:mnemosynth.setup)\n[Set Python Path](command:mnemosynth.setPythonPath)\n[Start Server](command:mnemosynth.refreshMemories)"
+            }
+        ],
+        "commands": [
+            {
+                "command": "mnemosynth.searchMemory",
+                "title": "Search Memory",
+                "category": "MNEMOSYNTH",
+                "icon": "$(search)"
+            },
+            {
+                "command": "mnemosynth.rememberThis",
+                "title": "Remember This",
+                "category": "MNEMOSYNTH",
+                "icon": "$(add)"
+            },
+            {
+                "command": "mnemosynth.runDream",
+                "title": "Run Dream Mode",
+                "category": "MNEMOSYNTH",
+                "icon": "$(sparkle)"
+            },
+            {
+                "command": "mnemosynth.showStats",
+                "title": "Show Stats",
+                "category": "MNEMOSYNTH",
+                "icon": "$(graph)"
+            },
+            {
+                "command": "mnemosynth.openGraph",
+                "title": "Open Memory Graph",
+                "category": "MNEMOSYNTH",
+                "icon": "$(globe)"
+            },
+            {
+                "command": "mnemosynth.refreshMemories",
+                "title": "Refresh",
+                "category": "MNEMOSYNTH",
+                "icon": "$(refresh)"
+            },
+            {
+                "command": "mnemosynth.deleteMemory",
+                "title": "Delete Memory",
+                "category": "MNEMOSYNTH",
+                "icon": "$(trash)"
+            },
+            {
+                "command": "mnemosynth.inspectProvenance",
+                "title": "Inspect Provenance",
+                "category": "MNEMOSYNTH",
+                "icon": "$(info)"
+            },
+            {
+                "command": "mnemosynth.setup",
+                "title": "Setup & Install",
+                "category": "MNEMOSYNTH",
+                "icon": "$(package)"
+            },
+            {
+                "command": "mnemosynth.openTimeline",
+                "title": "Open Timeline",
+                "category": "MNEMOSYNTH",
+                "icon": "$(timeline-open)"
+            },
+            {
+                "command": "mnemosynth.showContradictions",
+                "title": "Show Contradictions",
+                "category": "MNEMOSYNTH",
+                "icon": "$(warning)"
+            },
+            {
+                "command": "mnemosynth.exportMemories",
+                "title": "Export Memories",
+                "category": "MNEMOSYNTH",
+                "icon": "$(cloud-download)"
+            },
+            {
+                "command": "mnemosynth.importMemories",
+                "title": "Import Memories",
+                "category": "MNEMOSYNTH",
+                "icon": "$(cloud-upload)"
+            },
+            {
+                "command": "mnemosynth.healthCheck",
+                "title": "Health Check",
+                "category": "MNEMOSYNTH",
+                "icon": "$(heart)"
+            },
+            {
+                "command": "mnemosynth.toggleAutoRemember",
+                "title": "Toggle Auto-Remember",
+                "category": "MNEMOSYNTH",
+                "icon": "$(record)"
+            },
+            {
+                "command": "mnemosynth.toggleCodeLens",
+                "title": "Toggle Code Lens",
+                "category": "MNEMOSYNTH",
+                "icon": "$(symbol-method)"
+            },
+            {
+                "command": "mnemosynth.setPythonPath",
+                "title": "Set Python Path",
+                "category": "MNEMOSYNTH",
+                "icon": "$(settings-gear)"
+            },
+            {
+                "command": "mnemosynth.addMemory",
+                "title": "Add Memory",
+                "category": "MNEMOSYNTH",
+                "icon": "$(diff-added)"
+            },
+            {
+                "command": "mnemosynth.openA2A",
+                "title": "Open A2A Protocol",
+                "category": "MNEMOSYNTH",
+                "icon": "$(broadcast)"
+            },
+            {
+                "command": "mnemosynth.openCausalChains",
+                "title": "Open Causal Chains",
+                "category": "MNEMOSYNTH",
+                "icon": "$(git-merge)"
+            },
+            {
+                "command": "mnemosynth.openTelemetry",
+                "title": "Open Telemetry Dashboard",
+                "category": "MNEMOSYNTH",
+                "icon": "$(pulse)"
+            },
+            {
+                "command": "mnemosynth.showAdapters",
+                "title": "Show Framework Adapters",
+                "category": "MNEMOSYNTH",
+                "icon": "$(plug)"
+            },
+            {
+                "command": "mnemosynth.showSentiment",
+                "title": "Show Sentiment Analysis",
+                "category": "MNEMOSYNTH",
+                "icon": "$(heart)"
+            }
+        ],
+        "menus": {
+            "view/title": [
+                {
+                    "command": "mnemosynth.refreshMemories",
+                    "when": "view == mnemosynth.memories",
+                    "group": "navigation@1"
+                },
+                {
+                    "command": "mnemosynth.searchMemory",
+                    "when": "view == mnemosynth.memories",
+                    "group": "navigation@2"
+                },
+                {
+                    "command": "mnemosynth.addMemory",
+                    "when": "view == mnemosynth.memories",
+                    "group": "navigation@3"
+                },
+                {
+                    "command": "mnemosynth.openGraph",
+                    "when": "view == mnemosynth.memories",
+                    "group": "navigation@4"
+                },
+                {
+                    "command": "mnemosynth.openTimeline",
+                    "when": "view == mnemosynth.memories",
+                    "group": "1_visualize@1"
+                },
+                {
+                    "command": "mnemosynth.showStats",
+                    "when": "view == mnemosynth.memories",
+                    "group": "1_visualize@2"
+                },
+                {
+                    "command": "mnemosynth.runDream",
+                    "when": "view == mnemosynth.memories",
+                    "group": "2_actions@1"
+                },
+                {
+                    "command": "mnemosynth.showContradictions",
+                    "when": "view == mnemosynth.memories",
+                    "group": "2_actions@2"
+                },
+                {
+                    "command": "mnemosynth.exportMemories",
+                    "when": "view == mnemosynth.memories",
+                    "group": "3_data@1"
+                },
+                {
+                    "command": "mnemosynth.importMemories",
+                    "when": "view == mnemosynth.memories",
+                    "group": "3_data@2"
+                },
+                {
+                    "command": "mnemosynth.setup",
+                    "when": "view == mnemosynth.memories",
+                    "group": "4_settings@1"
+                },
+                {
+                    "command": "mnemosynth.setPythonPath",
+                    "when": "view == mnemosynth.memories",
+                    "group": "4_settings@2"
+                },
+                {
+                    "command": "mnemosynth.toggleAutoRemember",
+                    "when": "view == mnemosynth.memories",
+                    "group": "4_settings@3"
+                },
+                {
+                    "command": "mnemosynth.toggleCodeLens",
+                    "when": "view == mnemosynth.memories",
+                    "group": "4_settings@4"
+                },
+                {
+                    "command": "mnemosynth.healthCheck",
+                    "when": "view == mnemosynth.memories",
+                    "group": "4_settings@5"
+                }
+            ],
+            "view/item/context": [
+                {
+                    "command": "mnemosynth.deleteMemory",
+                    "when": "view == mnemosynth.memories && viewItem == memory",
+                    "group": "inline"
+                },
+                {
+                    "command": "mnemosynth.inspectProvenance",
+                    "when": "view == mnemosynth.memories && viewItem == memory",
+                    "group": "1_inspect@1"
+                },
+                {
+                    "command": "mnemosynth.deleteMemory",
+                    "when": "view == mnemosynth.memories && viewItem == memory",
+                    "group": "2_manage@1"
+                }
+            ],
+            "editor/context": [
+                {
+                    "command": "mnemosynth.rememberThis",
+                    "when": "editorHasSelection",
+                    "group": "mnemosynth@1"
+                },
+                {
+                    "command": "mnemosynth.searchMemory",
+                    "when": "editorTextFocus",
+                    "group": "mnemosynth@2"
+                }
+            ]
+        },
+        "keybindings": [
+            {
+                "command": "mnemosynth.searchMemory",
+                "key": "ctrl+shift+m",
+                "mac": "cmd+shift+m"
+            },
+            {
+                "command": "mnemosynth.rememberThis",
+                "key": "ctrl+shift+r",
+                "mac": "cmd+shift+r",
+                "when": "editorHasSelection"
+            },
+            {
+                "command": "mnemosynth.openGraph",
+                "key": "ctrl+shift+g",
+                "mac": "cmd+shift+g"
+            },
+            {
+                "command": "mnemosynth.openTelemetry",
+                "key": "ctrl+shift+t",
+                "mac": "cmd+shift+t"
+            },
+            {
+                "command": "mnemosynth.openA2A",
+                "key": "ctrl+shift+a",
+                "mac": "cmd+shift+a"
+            }
+        ],
+        "configuration": {
+            "title": "MNEMOSYNTH",
+            "properties": {
+                "mnemosynth.pythonPath": {
+                    "type": "string",
+                    "default": "python3",
+                    "description": "Path to Python interpreter with mnemosynth installed"
+                },
+                "mnemosynth.dataDir": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Custom data directory (default: ~/.mnemosynth)"
+                },
+                "mnemosynth.autoStart": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Automatically start the MCP server on extension activation"
+                },
+                "mnemosynth.statusBar": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Show memory count in the status bar"
+                },
+                "mnemosynth.graphTheme": {
+                    "type": "string",
+                    "enum": [
+                        "cosmic",
+                        "neon",
+                        "minimal"
+                    ],
+                    "default": "cosmic",
+                    "description": "3D graph visual theme"
+                },
+                "mnemosynth.autoRemember": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Automatically remember file saves and @memory tags"
+                },
+                "mnemosynth.codeLens": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Show memory search links above functions/classes"
+                },
+                "mnemosynth.hoverMemories": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Show related memories on hover in editor"
+                }
+            }
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "node esbuild.js",
+        "watch": "node esbuild.js --watch",
+        "compile:webview": "node esbuild-webview.js",
+        "lint": "eslint src/",
+        "package": "vsce package",
+        "publish": "vsce publish"
+    },
+    "devDependencies": {
+        "@types/node": "^20.11.0",
+        "@types/vscode": "^1.85.0",
+        "@types/react": "^18.2.0",
+        "@types/react-dom": "^18.2.0",
+        "@vscode/vsce": "^3.0.0",
+        "esbuild": "^0.24.0",
+        "eslint": "^9.0.0",
+        "typescript": "^5.4.0"
+    },
+    "dependencies": {
+        "react": "^18.2.0",
+        "react-dom": "^18.2.0",
+        "react-force-graph-3d": "^1.24.0",
+        "three": "^0.170.0",
+        "three-spritetext": "^1.9.0"
+    }
+}
